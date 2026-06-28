@@ -1,20 +1,66 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Engagement Invitation
 
-# Run and deploy your AI Studio app
+A beautiful, interactive engagement invitation experience built with React, TypeScript, and Vite. It presents a romantic digital card for Ramprasath and Swathi with animated rings, floating hearts, confetti, a live countdown, a guestbook, and elegant celebratory visuals.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/4289c29e-2849-47b1-b8da-1eeeda4f678e
+- Elegant animated engagement card with gold-themed styling
+- Floating hearts, sparkles, and confetti effects
+- Typing-style romantic quotes and animated marquee text
+- Live countdown to the engagement celebration date
+- Music toggle and immersive background effects
+- Guestbook-style blessings section for friends and family
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide icons
+- Motion animations
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### Prerequisites
+
+- Node.js 18+ recommended
+- npm or pnpm
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+The app will be available at http://localhost:3000.
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview the production build
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+- src/App.tsx - Main invitation UI and animation logic
+- src/main.tsx - React entry point
+- src/index.css - Global styling and animations
+- public/ - Static assets
+- assets/ - Local media assets
+
+## Notes
+
+The invitation uses local assets and animated UI effects to create a polished, shareable experience. If you want to customize names, dates, messages, or the visual theme, update the content in the main app component and related styles.
