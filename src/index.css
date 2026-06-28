@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Redressed&family=Satisfy&family=Shadows+Into+Light&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-cursive: "Dancing Script", "Great Vibes", cursive;
+  --font-satisfy: "Satisfy", cursive;
+  --font-redressed: "Redressed", cursive;
+  --font-shadows: "Shadows Into Light", cursive;
+  --font-sans: "Inter", sans-serif;
+}
+
+/* Custom CSS for the 3D Invitation Card */
+body {
+  background-color: #0f0a0d; /* Premium deep velvet base */
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Luxury Card Shadow styling */
+.shadow-luxury {
+  box-shadow: 
+    0 10px 30px -10px rgba(0, 0, 0, 0.7),
+    0 1px 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 0 0 1px rgba(212, 175, 55, 0.15);
+}
+
+/* Double gold border styling */
+.gold-double-border {
+  border: 4px double #d4af37;
+  border-image: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c) 1;
+}
+
+/* Floating Hearts and Sparkles Animations */
+@keyframes leftRingJoin {
+  0% {
+    transform: translateX(-40px) rotate(-25deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes rightRingJoin {
+  0% {
+    transform: translateX(40px) rotate(25deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ringOverlapReveal {
+  0%, 65% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-left-ring {
+  animation: leftRingJoin 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  transform-origin: 45px 38px;
+}
+
+.animate-right-ring {
+  animation: rightRingJoin 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  transform-origin: 75px 38px;
+}
+
+.animate-ring-overlap {
+  animation: ringOverlapReveal 2.3s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  transform-origin: 60px 38px;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) translateX(0) scale(0.6) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--start-opacity, 0.6);
+  }
+  50% {
+    transform: translateY(50vh) translateX(var(--drift-x, 20px)) scale(1) rotate(45deg);
+    opacity: var(--mid-opacity, 0.8);
+  }
+  100% {
+    transform: translateY(-10vh) translateX(calc(var(--drift-x, 20px) * -1)) scale(0.7) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+.animate-heart-float {
+  animation: floatUp var(--duration, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--duration, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* 3D Card transforms and transitions */
+.card-perspective {
+  perspective: 1800px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+  transform-origin: left center;
+}
+
+/* Backface hiding specifically for the front cover */
+.card-front-panel {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  z-index: 10;
+}
+
+/* Scrollable container styling for inside cards */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Background floating hearts styles */
+.heart-float {
+  position: fixed;
+  bottom: -4rem;
+  pointer-events: none;
+  animation: bgFloatUp linear forwards;
+  will-change: transform, opacity;
+  z-index: 0;
+}
+
+@keyframes bgFloatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--start-opacity, 0.2);
+  }
+  50% {
+    opacity: var(--mid-opacity, 0.4);
+    transform: translateY(-50vh) translateX(25px) rotate(45deg);
+  }
+  100% {
+    transform: translateY(-110vh) translateX(-25px) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+/* Continuous marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+/* Card local bubbling micro-hearts */
+@keyframes bubbleUp {
+  0% {
+    transform: translateY(10px) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--bubble-opacity, 0.85);
+  }
+  100% {
+    transform: translateY(-140px) translateX(var(--bubble-drift, 8px)) scale(1.3) rotate(var(--bubble-rotate, 15deg));
+    opacity: 0;
+  }
+}
+
+.animate-bubble {
+  animation: bubbleUp var(--bubble-duration, 3s) ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Gold Shimmer looping animation for continuous eye-catching effects */
+@keyframes goldShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.shimmer-gold-text {
+  background: linear-gradient(
+    90deg,
+    #ffeaa7 0%,
+    #fcf6ba 25%,
+    #d4af37 50%,
+    #fbf5b7 75%,
+    #ffeaa7 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldShimmer 3s ease-in-out infinite;
+}
+
+
+
+

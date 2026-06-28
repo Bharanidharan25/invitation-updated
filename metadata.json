@@ -1,0 +1,6 @@
+{
+  "name": "Engagement Invitation",
+  "description": "An elegant, interactive 3D invitation card for the engagement occasion of Ramprasath and Swathi, featuring romantic CSS backgrounds, gold frames, and floating heart vectors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
